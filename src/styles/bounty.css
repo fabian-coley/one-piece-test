@@ -1,0 +1,244 @@
+/* Estilos del cartel de búsqueda y elementos Great Pirate Era */
+
+/* Textura de papel (ruido sutil vía SVG) */
+.bounty-paper-texture {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+
+/* Fondo tipo papel viejo / pergamino */
+.bounty-page-bg {
+  background-color: var(--bounty-paper);
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--bounty-paper-dark) 0%,
+      var(--bounty-paper) 15%,
+      var(--bounty-paper) 85%,
+      var(--bounty-paper-dark) 100%
+    );
+  min-height: 100vh;
+  color: var(--bounty-ink);
+}
+
+.bounty-page-bg.bounty-paper-texture {
+  background-blend-mode: multiply;
+}
+
+/* Marco estilo madera para el cartel */
+.bounty-poster-frame {
+  background: linear-gradient(145deg, var(--bounty-wood-light) 0%, var(--bounty-wood) 50%, #3d2a1f 100%);
+  padding: 12px;
+  border-radius: var(--poster-radius);
+  box-shadow: var(--poster-shadow), inset 0 0 0 2px rgba(255, 255, 255, 0.08);
+}
+
+/* Interior del cartel (papel) */
+.bounty-poster-inner {
+  background: var(--bounty-paper);
+  border: 2px solid var(--bounty-sepia);
+  padding: 1.25rem;
+  border-radius: 2px;
+  position: relative;
+  box-shadow: inset 0 0 40px rgba(139, 115, 85, 0.15);
+}
+
+.bounty-poster-inner.bounty-paper-texture {
+  background-blend-mode: multiply;
+}
+
+/* Título WANTED */
+.bounty-poster-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--bounty-ink);
+  margin: 0 0 0.5rem;
+  text-transform: uppercase;
+}
+
+/* Nombre del pirata en el cartel */
+.bounty-poster-name {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 2.5vw, 1.35rem);
+  font-weight: 700;
+  text-align: center;
+  color: var(--bounty-ink);
+  margin: 0.5rem 0;
+}
+
+/* Recompensa en berries */
+.bounty-poster-reward {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: var(--bounty-gold);
+  text-align: center;
+  margin: 0.5rem 0 0;
+}
+
+/* Zona de foto (recorte circular/oval) */
+.bounty-poster-photo-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-width: 220px;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--bounty-wood);
+  background: var(--bounty-paper-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bounty-poster-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sello de cera (decorativo) */
+.bounty-wax-seal {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, var(--bounty-wax), var(--bounty-wax-dark));
+  box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.3), 1px 1px 3px rgba(0, 0, 0, 0.4);
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  flex-shrink: 0;
+}
+
+/* Tarjeta de ranking (papel) */
+.bounty-ranking-card {
+  background: var(--bounty-paper);
+  border: 2px solid var(--bounty-sepia);
+  border-radius: var(--poster-radius);
+  padding: 1rem;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Navegación por pestañas */
+.bounty-tab-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--bounty-wood);
+  margin-bottom: 1.5rem;
+}
+
+.bounty-tab {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--bounty-paper-dark);
+  border: 2px solid var(--bounty-wood);
+  border-bottom: none;
+  color: var(--bounty-ink);
+  cursor: pointer;
+  margin-bottom: -2px;
+  border-radius: var(--poster-radius) var(--poster-radius) 0 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.bounty-tab:hover {
+  background: var(--bounty-paper);
+  color: var(--bounty-wax-dark);
+}
+
+.bounty-tab[aria-selected="true"] {
+  background: var(--bounty-paper);
+  font-weight: 700;
+  border-bottom: 2px solid var(--bounty-paper);
+}
+
+/* Botones con estilo época */
+.bounty-btn {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  padding: 0.6em 1.2em;
+  background: linear-gradient(180deg, var(--bounty-wood-light), var(--bounty-wood));
+  color: var(--bounty-paper);
+  border: 2px solid var(--bounty-ink);
+  border-radius: var(--poster-radius);
+  cursor: pointer;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  transition: filter 0.2s, box-shadow 0.2s;
+}
+
+.bounty-btn:hover {
+  filter: brightness(1.1);
+  box-shadow: 3px 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+.bounty-btn:focus-visible {
+  outline: 2px solid var(--bounty-gold);
+  outline-offset: 2px;
+}
+
+/* Inputs con estilo */
+.bounty-input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  padding: 0.5em 0.75em;
+  background: var(--bounty-paper);
+  border: 2px solid var(--bounty-sepia);
+  border-radius: var(--poster-radius);
+  color: var(--bounty-ink);
+  width: 100%;
+  max-width: 280px;
+}
+
+.bounty-input::placeholder {
+  color: var(--bounty-sepia);
+  opacity: 0.8;
+}
+
+.bounty-input:focus {
+  outline: none;
+  border-color: var(--bounty-wood);
+  box-shadow: 0 0 0 2px rgba(92, 64, 51, 0.2);
+}
+
+/* Layout del creador */
+.bounty-creator-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* Grid del ranking */
+.bounty-ranking-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+@media (max-width: 640px) {
+  .bounty-creator-layout {
+    flex-direction: column;
+    align-items: center;
+    padding: 0.5rem;
+  }
+
+  .bounty-ranking-grid {
+    grid-template-columns: 1fr;
+    padding: 0.5rem;
+  }
+
+  .bounty-tab-nav {
+    flex-wrap: wrap;
+  }
+
+  .bounty-tab {
+    flex: 1;
+    min-width: 120px;
+    text-align: center;
+    padding: 0.6rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}

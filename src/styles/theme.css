@@ -1,0 +1,23 @@
+/* Great Pirate Era — variables de tema */
+:root {
+  /* Paleta */
+  --bounty-paper: #f4e4c1;
+  --bounty-paper-dark: #e8d4a8;
+  --bounty-sepia: #8b7355;
+  --bounty-ink: #2c1810;
+  --bounty-wood: #5c4033;
+  --bounty-wood-light: #8b6914;
+  --bounty-wax: #8b2500;
+  --bounty-wax-dark: #5c1500;
+  --bounty-gold: #c9a227;
+  --bounty-gold-dim: #a68b20;
+
+  /* Tipografía */
+  --font-display: "Pirata One", "Cinzel", Georgia, serif;
+  --font-body: "Cinzel", Georgia, "Times New Roman", serif;
+
+  /* Espaciado y bordes */
+  --poster-radius: 4px;
+  --poster-shadow: 4px 4px 12px rgba(0, 0, 0, 0.35);
+  --poster-border: 3px solid var(--bounty-wood);
+}
