@@ -1,0 +1,12 @@
+name: bounty_backend
+description: API REST para Bounty Generator (One Piece) - Shelf + CouchDB
+version: 1.0.0
+environment:
+  sdk: ^3.0.0
+
+dependencies:
+  shelf: ^1.4.0
+  shelf_router: ^1.1.4
+  shelf_cors_headers: ^0.1.5
+  http: ^1.2.0
+  uuid: ^4.2.0

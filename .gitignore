@@ -12,6 +12,15 @@ dist
 dist-ssr
 *.local
 
+# Variables de entorno (secretos)
+.env
+.env.local
+.env.*.local
+
+# Dart / backend
+.dart_tool/
+backend/.packages
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

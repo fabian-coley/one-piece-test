@@ -10,6 +10,8 @@ export interface Pirate {
   avatarUrl: string; // base64 o URL
   bounty: number; // en berries
   createdAt: number;
+  /** Motivo de búsqueda asignado al crear el cartel (aleatorio). */
+  wantedReason?: string;
 }
 
 /** Datos necesarios para renderizar un cartel de búsqueda. */

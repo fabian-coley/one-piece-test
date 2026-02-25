@@ -1,0 +1,53 @@
+PROMPT DE DESARROLLO — ONE PIECE BOUNTY GENERATOR
+
+Objetivo:
+
+Aplicación web "Bounty Generator" con temática One Piece: el usuario crea carteles de búsqueda ("wanted") con nombre y foto, responde un quiz de 5 preguntas para calcular su recompensa en berries, y ve un ranking de piratas. Los datos se persisten en backend con base de datos.
+
+Stack técnico:
+
+- Frontend: Preact + Vite + TypeScript.
+- Backend: Dart con framework Shelf (API REST).
+- Base de datos: CouchDB. Cliente HTTP desde Dart.
+- Comunicación: frontend consume API vía fetch; base URL configurable.
+
+Modelo de datos (pirata):
+
+- id: string (UUID).
+- name: string.
+- avatarUrl: string.
+- bounty: number.
+- createdAt: number.
+- wantedReason?: string.
+
+API del backend:
+
+- GET  /api/health          — estado del servicio.
+- GET  /api/pirates         — lista de piratas (orden por createdAt desc).
+- POST /api/pirates         — crear pirata (body: name, avatarUrl, bounty, wantedReason opcional).
+- GET  /api/pirates/:id     — obtener un pirata.
+- DELETE /api/pirates/:id   — eliminar pirata.
+
+CORS habilitado para que el frontend en otro puerto pueda llamar a la API.
+
+Funcionalidad del frontend:
+
+1. Dos pestañas: "Crear recompensa" y "Ranking".
+2. Crear recompensa: formulario (nombre del pirata, foto opcional) + vista previa del cartel en tiempo real. 
+Al enviar se abre un modal con quiz de 5 preguntas (One Piece: rol, Fruta del Diablo, hazaña, Yonko, sueño). 
+Cada opción tiene puntos; la suma determina la recompensa entre 100.000 y 5.000.000 berries.
+Al finalizar el quiz se envía el pirata a la API (POST) y se cambia a la pestaña Ranking.
+3. Ranking: lista de carteles en grid, ordenados por recompensa descendente. Cada tarjeta muestra el cartel compacto y un botón "Eliminar" que llama DELETE a la API. 
+Carga inicial con GET /api/pirates; estados de carga y error con opción "Reintentar".
+4. Si la API falla (crear o cargar), se muestra un aviso de error con botón "Reintentar".
+
+Cartel "Se busca" (diseño):
+
+- Contenedor con bordes irregulares tipo papel (clip-path), fondo tipo pergamino, proporción 5:4 en vista completa.
+- Elementos: título "Wanted", "Dead or Alive?", zona de foto (o iconos rotatorios si no hay foto), nombre, motivo de búsqueda ("Se busca porque…"), recompensa en berries, texto "MARINE".
+- Versión compacta para el ranking: mismo estilo, tamaño reducido (~400×500px), botón Eliminar debajo.
+
+Estilos: 
+- Tema: paleta One Piece (rojo #c8472c, café #412a1e, amarillo #f8de3c, blanco #fefefe, azules). Fondo de página con imagen de madera y overlay. Fuente temática One Piece cuando exista.
+- Prioridad: usar clases/utilidades del design system ITCSS del proyecto si existe; si no, estilos en CSS del componente (bounty.css, theme.css).
+- Colores y variables en theme.css; componentes del bounty en bounty.css.

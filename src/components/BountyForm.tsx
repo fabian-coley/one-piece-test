@@ -55,7 +55,7 @@ export function BountyForm({ onSubmit, onPreviewChange, disabled = false }: Boun
 
   return (
     <form onSubmit={handleSubmit} class="bounty-form" style={{ display: "flex", flexDirection: "column", gap: "1rem", maxWidth: "280px" }}>
-      <label for="bounty-name" style={{ fontFamily: "var(--font-body)", fontWeight: 600 }}>
+      <label for="bounty-name" class="bounty-form-label">
         Nombre del pirata
       </label>
       <input
@@ -68,7 +68,7 @@ export function BountyForm({ onSubmit, onPreviewChange, disabled = false }: Boun
         required
         maxLength={80}
       />
-      <label for="bounty-photo" style={{ fontFamily: "var(--font-body)", fontWeight: 600 }}>
+      <label for="bounty-photo" class="bounty-form-label">
         Foto (opcional)
       </label>
       <input

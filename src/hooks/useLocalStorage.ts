@@ -8,6 +8,7 @@ export interface StoredPirate {
   avatarUrl: string;
   bounty: number;
   createdAt: number;
+  wantedReason?: string;
 }
 
 function loadFromStorage(): StoredPirate[] {
@@ -25,7 +26,10 @@ function loadFromStorage(): StoredPirate[] {
         typeof (p as StoredPirate).avatarUrl === "string" &&
         typeof (p as StoredPirate).bounty === "number" &&
         typeof (p as StoredPirate).createdAt === "number"
-    );
+    ).map((p) => ({
+      ...p,
+      wantedReason: typeof (p as StoredPirate).wantedReason === "string" ? (p as StoredPirate).wantedReason : undefined,
+    }));
   } catch {
     return [];
   }

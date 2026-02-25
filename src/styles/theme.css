@@ -1,20 +1,47 @@
+/* Fuente One Piece (local) */
+@font-face {
+  font-family: "OnePiece zAqL";
+  src: url("../assets/fonts/OnePiece-zAqL.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Great Pirate Era — variables de tema */
 :root {
-  /* Paleta */
-  --bounty-paper: #f4e4c1;
-  --bounty-paper-dark: #e8d4a8;
-  --bounty-sepia: #8b7355;
-  --bounty-ink: #2c1810;
-  --bounty-wood: #5c4033;
-  --bounty-wood-light: #8b6914;
-  --bounty-wax: #8b2500;
-  --bounty-wax-dark: #5c1500;
-  --bounty-gold: #c9a227;
-  --bounty-gold-dim: #a68b20;
+  /* Paleta de colores */
+  --color-rojo: #c8472c;
+  --color-cafe: #412a1e;
+  --color-amarillo: #f8de3c;
+  --color-blanco: #fefefe;
+  --color-azul-claro: #58acf4;
+  --color-azul: #105edd;
+  --color-azul-oscuro: #0b3075;
+
+  /* Uso semántico en el tema */
+  --bounty-paper: var(--color-blanco);
+  --bounty-paper-dark: #f0eeeb;
+  --bounty-sepia: var(--color-cafe);
+  --bounty-ink: var(--color-cafe);
+  --bounty-wood: var(--color-cafe);
+  --bounty-wood-light: #5c3d2e;
+  --bounty-wax: var(--color-rojo);
+  --bounty-wax-dark: #9e3820;
+  --bounty-gold: var(--color-amarillo);
+  --bounty-gold-dim: #d4bc2a;
+  --bounty-azul-claro: var(--color-azul-claro);
+  --bounty-azul: var(--color-azul);
+  --bounty-azul-oscuro: var(--color-azul-oscuro);
+
+  /* Texto sobre fondo de madera (acorde a madera_one_piece.png) */
+  --text-on-wood: var(--color-blanco);
+  --text-on-wood-secondary: var(--color-azul-claro);
+  --text-on-wood-accent: var(--color-amarillo);
+  --text-on-wood-accent-strong: var(--color-rojo);
 
   /* Tipografía */
-  --font-display: "Pirata One", "Cinzel", Georgia, serif;
-  --font-body: "Cinzel", Georgia, "Times New Roman", serif;
+  --font-display: "OnePiece zAqL", "Pirata One", Georgia, serif;
+  --font-body: "OnePiece zAqL", "Cinzel", Georgia, serif;
 
   /* Espaciado y bordes */
   --poster-radius: 4px;

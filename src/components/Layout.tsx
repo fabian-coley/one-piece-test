@@ -11,14 +11,15 @@ type LayoutProps = {
 
 export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
   return (
-    <div class="bounty-page-bg bounty-paper-texture">
+    <div class="bounty-page-bg">
       <header style={{ padding: "1rem 1rem 0", textAlign: "center" }}>
         <h1
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(1.5rem, 5vw, 2.5rem)",
+            fontSize: "clamp(2.25rem, 6vw, 4rem)",
             margin: "0 0 0.5rem",
-            color: "var(--bounty-ink)",
+            color: "var(--text-on-wood)",
+            textShadow: "1px 1px 2px rgba(0,0,0,0.4), 0 0 8px rgba(11,48,117,0.5)",
           }}
         >
           Bounty Generator
@@ -26,9 +27,11 @@ export function Layout({ activeTab, onTabChange, children }: LayoutProps) {
         <p
           style={{
             fontFamily: "var(--font-body)",
-            fontSize: "0.95rem",
-            color: "var(--bounty-sepia)",
+            fontSize: "clamp(1.25rem, 2.5vw, 1.5rem)",
+            color: "var(--text-on-wood)",
             margin: 0,
+            textShadow: "0 1px 3px rgba(0,0,0,0.6), 0 0 12px rgba(0,0,0,0.4), 1px 1px 2px rgba(11,48,117,0.5)",
+            letterSpacing: "0.08em",
           }}
         >
           Great Pirate Era
